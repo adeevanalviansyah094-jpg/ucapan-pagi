@@ -1,0 +1,545 @@
+/* ================= DESIGN SYSTEM ================= */
+:root {
+    --glass: rgba(255, 255, 255, 0.12);
+    --glass-soft: rgba(255, 255, 255, 0.08);
+    --stroke: rgba(255, 255, 255, 0.18);
+    --text: #ffffff;
+    --accent: #ff4b7d;
+    --shadow: 0 25px 60px rgba(0,0,0,0.35);
+    --glow: 0 0 25px rgba(255,75,125,0.35);
+}
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background: url("bg.jpg") no-repeat center center/cover;
+    background-size: cover;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= ROMANTIC OVERLAY (lebih terang + cinematic) ================= */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at top, rgba(255,77,125,0.18), transparent 60%),
+        radial-gradient(circle at center, rgba(0,0,0,0.45), rgba(0,0,0,0.70));
+
+    z-index: 1;
+}
+
+/* ================= HEART LAYER ================= */
+#hearts {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ================= APP ================= */
+.app {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= NAVBAR ================= */
+.nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 10px 14px;
+    border-radius: 999px;
+
+    background: var(--glass);
+    backdrop-filter: blur(25px);
+
+    border: 1px solid var(--stroke);
+
+    box-shadow: var(--shadow);
+    z-index: 9000;
+
+    max-width: 95%;
+}
+
+.nav button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    background: rgba(255,255,255,0.15);
+    color: var(--text);
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.nav button:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: rgba(255,75,125,0.25);
+    box-shadow: var(--glow);
+}
+
+/* ================= PAGE SYSTEM ================= */
+.page {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    transform: scale(0.98) translateY(20px);
+    pointer-events: none;
+
+    transition: all 0.45s ease;
+}
+
+.page.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+}
+
+/* ================= CARD ================= */
+.card {
+    width: min(92%, 460px);
+    padding: 34px;
+
+    border-radius: 28px;
+
+    background: var(--glass);
+    backdrop-filter: blur(30px);
+
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+
+    text-align: center;
+    color: var(--text);
+
+    animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ================= TYPO ================= */
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(30px, 5vw, 50px);
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 15px;
+    opacity: 0.9;
+    line-height: 1.7;
+}
+
+/* ================= PHOTO ================= */
+.photo {
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    margin-bottom: 15px;
+
+    border: 2px solid rgba(255,255,255,0.6);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+
+    animation: float 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ================= BUTTON GLOBAL ================= */
+button {
+    margin-top: 12px;
+    padding: 10px 22px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: linear-gradient(135deg, #ffffff, #f5f5f5);
+    color: var(--accent);
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* ================= MUSIC BUTTON FIX ================= */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    z-index: 12000;
+
+    padding: 10px 16px;
+    border-radius: 999px;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    color: white;
+    cursor: pointer;
+}
+
+/* ================= GALLERY ================= */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+
+    border-radius: 12px;
+    transition: 0.25s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: var(--glow);
+}
+
+/* ================= POPUP ================= */
+.popup {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,0.7);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s ease;
+    z-index: 9999;
+}
+
+.popup.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup-content {
+    width: min(90%, 380px);
+    padding: 28px;
+
+    border-radius: 28px;
+
+    background: var(--glass);
+    backdrop-filter: blur(35px);
+
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+
+    color: white;
+    text-align: center;
+}
+
+
+ 
+/* ================= SIDEBAR PREMIUM ULTRA MODERN ================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+
+    width: 270px;
+    height: 100%;
+
+    padding: 26px 18px;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(35px);
+
+    border-right: 1px solid rgba(255,255,255,0.12);
+
+    box-shadow: 30px 0 90px rgba(0,0,0,0.55);
+
+    z-index: 11000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .sidebar {
+    overflow-y: auto;
+    padding-top: 30px;
+    }
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+/* ================= TITLE ================= */
+.sidebar-title {
+    position: relative;
+    z-index: 2;
+
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+
+    margin-bottom: 18px;
+    padding: 10px 12px;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    letter-spacing: 0.5px;
+}
+
+/* ================= BUTTON ================= */
+.sidebar button {
+    position: relative;
+    overflow: hidden;
+
+    border: none;
+    padding: 12px 14px;
+
+    border-radius: 14px;
+
+    background: rgba(255,255,255,0.10);
+    color: rgba(255,255,255,0.85);
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    transition: 0.3s ease;
+
+    transform: translateX(0);
+}
+
+/* ICON ANIMATION */
+.sidebar button span {
+    display: inline-block;
+    transition: 0.3s ease;
+}
+
+/* hover efek modern */
+.sidebar button:hover {
+    background: rgba(255,75,125,0.22);
+    transform: translateX(6px);
+    box-shadow: 0 0 25px rgba(255,75,125,0.25);
+}
+
+/* icon bounce saat hover */
+.sidebar button:hover span {
+    transform: scale(1.2) rotate(-8deg);
+}
+
+/* active button glow */
+.sidebar button.active {
+    background: rgba(255,75,125,0.28);
+    box-shadow: 0 0 25px rgba(255,75,125,0.35);
+}
+
+/* ripple effect */
+.sidebar button::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+
+    top: var(--y);
+    left: var(--x);
+
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.sidebar button:active::after {
+    width: 200px;
+    height: 200px;
+}
+
+/* ================= MENU TOGGLE ================= */
+.menu-toggle {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+
+    z-index: 12000;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 14px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(25px);
+
+    color: white;
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    animation: pulse 2s infinite;
+}
+
+.menu-toggle:hover {
+    transform: scale(1.08);
+    background: rgba(255,75,125,0.25);
+}
+
+/* ================= BACKDROP ================= */
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,0.35);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s ease;
+
+    z-index: 10900;
+}
+
+.sidebar-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 rgba(255,75,125,0.0); }
+    50% { box-shadow: 0 0 20px rgba(255,75,125,0.25); }
+    100% { box-shadow: 0 0 0 rgba(255,75,125,0.0); }
+}
+
+/* ================= QUOTE SCROLL ================= */
+.quote-scroll {
+    margin-top: 15px;
+    overflow: hidden;
+
+    border-radius: 12px;
+    padding: 10px;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.quote-track {
+    display: inline-block;
+    white-space: nowrap;
+
+    animation: scrollText 12s linear infinite;
+
+    color: white;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+@keyframes scrollText {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}

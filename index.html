@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Selamat Pagi Sayangku ❤️ ACIL</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-title">💖 Menu</div>
+
+    <button onclick="showPage('home')">🏠 Home</button>
+    <button onclick="showPage('galeri')">🖼 Gallery</button>
+    <button onclick="showPage('timeline')">⏳ Timeline</button>
+    <button onclick="showPage('surat')">💌 Surat</button>
+</div>
+
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<!-- ================= HEART CANVAS ================= -->
+<canvas id="hearts"></canvas>
+
+<!-- ================= MUSIC (FIXED ID) ================= -->
+<audio id="bgMusic" loop>
+    <source src="i love you so.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+<!-- ================= APP ================= -->
+<div class="app">
+
+    <!-- NAVBAR (OPTIONAL / MINI MODE) -->
+    <div class="nav">
+        <button onclick="showPage('home')">🏠</button>
+        <button onclick="showPage('surat')">💌</button>
+        <button onclick="showPage('galeri')">📸</button>
+        <button onclick="showPage('timeline')">⏳</button>
+        <button onclick="surprise()">🎁</button>
+    </div>
+
+    <!-- ================= HOME ================= -->
+    <div id="home" class="page active">
+        <div class="card">
+            <img src="foto.jpg" class="photo">
+
+            <h1 id="typing"></h1>
+
+            <p>
+                Aku mencintaimu lebih dari yang kamu bayangkan 💖<br>
+                Setiap jam, menit, dan detik aku selalu untuk kamu.
+            </p>
+
+            <button onclick="toggleMusic()">🎵 Play Musik</button>
+        </div>
+    </div>
+
+    <!-- ================= SURAT ================= -->
+    <div id="surat" class="page">
+        <div class="card">
+            <h2>💌 Surat Cinta</h2>
+            <p id="suratText"></p>
+        </div>
+    </div>
+
+    <!-- ================= GALERI ================= -->
+    <div id="galeri" class="page">
+        <div class="card">
+            <h2>📸 Kenangan Kita</h2>
+
+            <div class="gallery">
+                <img src="kenangan1.jpg">
+                <img src="kenangan2.jpg">
+                <img src="kenangan3.jpg">
+                <img src="kenangan4.jpg">
+                <img src="kenangan5.jpg">
+                <img src="foto.jpg">
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TIMELINE ================= -->
+    <div id="timeline" class="page">
+        <div class="card">
+            <h2>⏳ Hari Kita</h2>
+            <p id="hari"></p>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= POPUP ================= -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <h2>Untuk Kamu ❤️</h2>
+        <p id="popupText"></p>
+        <button onclick="closePopup()">Tutup 💕</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
